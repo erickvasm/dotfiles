@@ -61,6 +61,7 @@
     "engram@engram": true,
     "ponytail@ponytail": true,
     "cloudflare@cloudflare": false,
+    "vercel@claude-plugins-official": true,
     "warp@claude-code-warp": true
   },
   "extraKnownMarketplaces": {
