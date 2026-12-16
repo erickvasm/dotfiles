@@ -66,12 +66,12 @@ Before writing custom solutions, check what already exists: installed skills, MC
 For non-trivial changes (new feature, refactor, API or data change):
 
 0. **Spec + plan.** Before implementing, write a short spec in `specs/<slug>.md` (or in the issue): what and why, numbered verifiable acceptance criteria (AC1, AC2…), out of scope, and open questions. Then a brief technical plan (plan mode). Wait for the human to approve both. The `<slug>` is the same one used in `topic_key: "loop/<slug>"`. For small changes a 3–5 line spec is enough.
-1. **Worktree.** The orchestrator creates an isolated worktree (`EnterWorktree`, or the Agent tool with `isolation: "worktree"`). Every agent in the chain works in that same worktree, never on `main`/`develop`. Each agent leaves its work in a local commit.
-2. `task-developer` implements (basic TDD, SOLID, context7) and pastes the real typecheck/lint/test results.
-3. `test-writer` strengthens coverage: edge cases, errors, regression. Every acceptance criterion must have at least one test that verifies it.
+1. **Worktree.** The orchestrator creates an isolated worktree (`EnterWorktree`, or the Agent tool with `isolation: "worktree"`). All work happens in that same worktree, never on `main`/`develop`. The work ends in a local commit.
+2. The main session implements (basic TDD, SOLID, context7) and pastes the real typecheck/lint/test results.
+3. Strengthen coverage: edge cases, errors, regression. Every acceptance criterion must have at least one test that verifies it.
 4. `code-reviewer-strict` re-runs typecheck/lint/tests on its own, verifies spec compliance criterion by criterion, audits code and security, and returns **APPROVED** or **CHANGES REQUESTED**. On APPROVED it writes the approval marker for HEAD.
 5. On CHANGES REQUESTED go back to step 2 (or 3 if the gap is in the tests) and repeat step 4.
-6. On APPROVED, `docs-sync` updates README/API docs/changelog.
+6. On APPROVED, update README/API docs/changelog.
 7. Push the worktree branch and run `gh pr create` against `main`, always behind the human push gate. If the work comes from an issue, the PR body carries `Closes #<n>` or `Refs #<n>`.
 
 Do not consider the task done without APPROVED. If the spec changes during implementation, update it in the same PR so it does not drift.
